@@ -1,0 +1,324 @@
+\documentclass{seto}
+% ^ feel free to remove the default font option above
+\title{(Elementary) Construction principle}
+\displaytitle{Construction principle}
+\author{Neal Yan, Haruka Kimura}
+\date{October 2026}
+\begin{document}
+\maketitle
+\section{Credits}
+This paper is based off Haruka's Athemath geo class. Indeed,
+a lot of content here is borrowed from there but this topic
+deserves a lecture on its own.
+\section{Abstract}
+Geo mains, like other subject mains in their fields
+of expertise, do not solve problems by pulling 
+ingenius ideas out of thin air. Other fields
+also have a similar `understand the problem' type approach, 
+but it is particularly clear in geo- 
+\emph{how do I construct the problem myself?} 
+\begin{itemize}
+\item To be exact, this means using compass and ruler, i.e. only
+straight lines and circles. No parabolas or cubics allowed. All 
+but the most ridiculous problems are constructible.
+\item Often, the auxilary points used to construct the diagram
+turn out to be useful for the solution as well.
+\item Even problems with weird angle conditions can be 
+constructed by translating them to cyclic quads or parallel lines, 
+among other characterizations. 
+\item One can often further optimize by replacing circles
+with lines to define stuff whenever possible. (From experience
+this is usually an improvement.)
+\item The construction principle is also a basher's best friend- 
+if you only have to do the four operations $+,-,\times,\div$ then 
+you're guaranteed to succeed in finite time and don't have to worry about
+things like square roots.
+\item The construction principle also makes writeups easier!
+Instead of screenshotting a manually drawn diagram or hard coding 
+all points, we generally only need to hard code
+the foundation of the problem and let
+intersections and relations do the rest. 
+This is pretty much the case for every typeset diagram in this paper, in particular.
+\begin{remark}
+Geogebra export to Asymptote \emph{still} uses hard coding of points.
+This is incredibly irritating, as one also has to re-export
+whenever they want to move the foundations.
+\end{remark}
+\end{itemize}
+
+\section{Lecture}
+\begin{block}[Motivating example (AMC 12 2018A/25)]
+Circles $\omega_1$, $\omega_2$, and $\omega_3$ each have radius $4$ 
+and are placed in the plane so that each circle is externally tangent to the other two.  
+Points $P_1$, $P_2$, and $P_3$ lie on $\omega_1$, $\omega_2$, and $\omega_3$ respectively 
+such that $P_1P_2=P_2P_3=P_3P_1$ and line $P_iP_{i+1}$ is tangent to $\omega_i$ for each $i=1,2,3$, 
+where $P_4 = P_1$.  What is the area of triangle $P_1P_2P_3$?
+\end{block}
+\begin{center}
+\begin{asy}
+//18amc12a25
+//setup;
+size(7cm);
+pen blu,grn,blu1,blu2,lightpurple; blu=RGB(102,153,255); grn=RGB(0,204,0); blu1=RGB(233,242,255); blu2=RGB(212,227,255); lightpurple=RGB(234,218,255);// blu1 lighter
+// defn
+pair A = (0, 8/sqrt(3)), B = rotate(-120)*A, C = rotate(120)*A;
+real theta = 41.5;
+pair P1 = rotate(theta)*(2+2*sqrt(7/3), 0), P2 = rotate(-120)*P1, P3 = rotate(120)*P1;
+pair T=projection(P1,P2)*B;
+// draw
+filldraw(P1--P2--P3--cycle, lightpurple+opacity(0.3), purple);
+draw(circle(A, 4),blu);
+draw(circle(B, 4),blu);
+draw(circle(C, 4),blu);
+draw(circle(B,2),blu);
+//label
+void pt(string s,pair P,pair v,pen a){filldraw(circle(P,.1),a,linewidth(.3)); label(s,P,v);}
+pair points[]= {P1,P2,P3, A,B,C,T};
+string labels[]={"$P_1$","$P_2$","$P_3$", "","","","$T$"};
+real dirs[]={0,-130,90,180,0,180,150};
+pen colors[]={purple,purple,purple, blu,blu,blu,purple};
+for (int i=0; i< 7; ++i) { pt(labels[i], points[i], dir(dirs[i]), colors[i]); }
+\end{asy}
+\end{center}
+In computational problems, knowing how to construct the problem
+either sets up a bash, or kills the problem outright.
+\begin{itemize}
+\item From symmetry of properties, $P_1P_2P_3$ is equilateral. Observe that the sides of the equilateral triangle are $120^\circ$ chords in their respective circles. 
+How do I construct a random $120^\circ$ chord on the circle? 
+\item I can either pick one of the endpoints, or use the midpoint.
+\item The first one, after some trying, doesn't work. The midpoint leads
+one to observe that the side of the triangle has distance $2$
+from the center of one circle. So in other words we know it's tangent 
+to a concentric circle of radius $2$. 
+\item We can construct common tangents though!! 
+In this particular case, this directly yields the side length of the triangle.
+\end{itemize}
+Formally, we let $T$ be the foot from center of $\omega_2$ to $\ol{P_1P_2}$ and 
+\[P_1P_2=P_1T+TP_2=\sqrt{8^2-(2+4)^2} + 2\sqrt3 =2(\sqrt7 + \sqrt3) \Rightarrow 
+[P_1P_2P_3]=\sqrt{300}+\sqrt{252}.\]
+% can u put in some good examples i dont wanna reuse usamo 2024/5
+% arigatou
+\newpage
+% (we might want to reorder problems later--) 
+This entry problem shows how side product points in constructions can prove to be very useful. These points can range from easy to see without construction, to points that one may think only a genius could see. 
+\begin{block}[Example (ISL 2018/G2)]
+Let $ABC$ be a triangle with $AB=AC$, and let $M$ be the midpoint of $BC$. Let $P$ be a point such that $PB<PC$ and $PA$ is parallel to $BC$. Let $X$ and $Y$ be points on the lines $PB$ and $PC$, respectively, so that $B$ lies on the segment $PX$, $C$ lies on the segment $PY$, and $\angle PXM=\angle PYM$. Prove that the quadrilateral $APXY$ is cyclic.
+\end{block}
+
+\begin{itemize}
+    \item Think about the structure, 
+    which is analogous to thinking about how to construct. We have $A,B,C$ as "free" fundamental points, 
+    $P,X$ as "constrained" points, and $Y$ as a determined point. 
+    \item Use a common construction method that takes advantage of the inscribed angle theorem. 
+    Conveniently, angles $\angle PXM, PYM$ can be thought 
+    of having corresponding sides $MB, MC$, and here, $MB=MC$! 
+    Thus we can draw the circumcircle of $\triangle BXM$, 
+    or actually, draw a circle through $B,M$ 
+    first then intersect it with $PB$ at $X$, 
+    move the compass and draw the exact same circle through $C,M$ and intersect it with $PC$ at a point which will be $Y$.
+    \item On to the problem. You will likely get stuck after some angle chasing, and lengths chasing seems unlikely to help. This suggests that you need new points. Do you see any points that are potentially useful?
+    \item Amazingly, we already have that point marked in the diagram: it is the other intersection of the two circles. Reasons you may realize this point (say $N$) is cool are that the angles come together, $AMN$ can easily proved collinear, and perhaps, if you drew a clean diagram, it seems to be on that circle we are trying to prove. (I personally recommend drawing a faint dotted circle or line to represent a property you want to prove so that you may notice interesting potential properties.)
+    \item By a simple angle chase, $PXNY$ and $APXY$ are cyclic, hence we are done. 
+\end{itemize}
+The next example is extreme- drawing the diagram
+as given yields a pretty terrible result.
+\begin{block}[Example (IMO 2026/2)]
+Let $ABC$ be a triangle and let points $M$ and $N$ be the midpoints of sides $AB$ and $AC$, respectively. 
+Let points $K$ and $L$ be chosen inside triangles $BMC$ and $BNC$,
+respectively, such that $K$ lies inside the angle $LBA$, 
+$L$ lies inside the angle $ACK$, and $\angle KBA= \angle ACL$, 
+$\angle LBK= \angle LNC$,  $\angle LCK= \angle BMK$.
+Let $O$ be the circumcentre of triangle $AKL$. Prove that $OM = ON$.
+\end{block}
+\begin{center}
+\begin{asy}
+//26imo2
+//setup
+size(8cm);
+defaultpen(fontsize(10pt));
+pen blu,grn,blu1,blu2,lightpurple; blu=RGB(102,153,255); grn=RGB(0,204,0);
+blu1=RGB(233,242,255); blu2=RGB(212,227,255); lightpurple=RGB(234,218,255);// blu1 lighter
+//defn
+pair A=(4,12);
+pair B=(0,0);
+pair C=(14,0);
+pair X=interp(A,C,0.2518);
+pair Y=extension(A,B,X,X+rotate(90)*(A-circumcenter(A,B,C)));
+pair M=(A+B)/2;
+pair N_=(A+C)/2;
+pair d_O=circumcenter(B,X,N_);
+path d=circle(d_O,abs(B-d_O));
+pair e_O=circumcenter(C,Y,M);
+path e=circle(e_O,abs(C-e_O));
+pair P=extension(B,X,C,Y);
+pair Q=reflect(circumcenter(B,Y,P),circumcenter(C,X,P))*P;
+pair ft1=projection(B,X)*e_O;
+real ht1=sqrt(abs(C-e_O)^2-abs(e_O-ft1)^2);
+pair K_1=ft1-ht1*unit(X-B);
+pair K_2=ft1+ht1*unit(X-B);
+pair ft2=projection(C,Y)*d_O;
+real ht2=sqrt(abs(B-d_O)^2-abs(d_O-ft2)^2);
+pair L_1=ft2-ht2*unit(Y-C);
+pair L_2=ft2+ht2*unit(Y-C);
+pair k_O=circumcenter(A,K_1,L_1);
+path k=circle(k_O,abs(A-k_O));
+pair Xp=(A+X)/2;
+pair Yp=(A+Y)/2;
+pair D=extension(A,A+C-B,(B+C)/2,(B+C)/2+rotate(90)*(C-B));
+pair l_P=(B+C)/2;
+pair l_Q=(B+C)/2+rotate(90)*(C-B);
+
+//draw
+filldraw(A--B--C--cycle,blu1,blu);
+draw(B--C,blu);
+draw(C--A,blu);
+draw(A--B,blu);
+draw(d,purple);
+draw(e,purple);
+draw(B--K_2,magenta);
+draw(C--L_2,magenta);
+draw(line(A,P),red);
+draw(k,red);
+//draw(N_--Yp,magenta+dashed);
+//draw(M--Xp,magenta+dashed);
+//draw(line(l_P,l_Q),blu+dashed);
+//label
+void pt(string s,pair P,pair v, pen a){filldraw(circle(P,0.08),a,linewidth(.3)); label(s,P,v);}
+string labels[]={"$A$","$B$","$C$","$X$","$Y$","$M$","$N$","$P$","$Q$","$K_1$","$K_2$","$L_1$","$L_2$"/*,"$X'$","$Y'$","$D$"*/};
+pair points[]={A,B,C, X,Y,M,N_, P,Q,K_1,K_2,L_1,L_2/*,Xp,Yp,D*/}; //16 -> 13
+real dirs[]={60,-135,-40, 90,100,150,10, 0,45,0,80,-70,130/*,80,120,45*/};
+pen colors[]= {blu,blu,blu,blu,blu,blu,blu,red,red,magenta,magenta,magenta,magenta 
+/*,purple,purple,red*/};
+for (int i=0; i<13; ++i) pt(labels[i],points[i],dir(dirs[i]),colors[i]);
+\end{asy}
+\end{center}
+\begin{itemize}
+\item The equal angles look convertible into cyclic quads.
+Forcing a cyclic quad on $\angle LBK=\angle LNC$ gives 
+$L,N,B,\ol{BK}\cap\ol{AC}$ concyclic. 
+Similarly $K,M,C,\ol{CL}\cap\ol{AB}$ concyclic.
+\item The first angle condition, $\angle KBA=\angle ACL$ fits
+with those two intersections as well! 
+It just means they're concyclic with $B,C$. Let $X=\ol{BK}\cap\ol{AC}$ and $Y=\ol{CL}\cap\ol{AB}$. 
+\item Instead of pulling $K,L$ out of nowhere, we can instead
+find $X,Y$ such that $XYBC$ is cyclic (i.e. $\ol{XY}$ antiparallel $\ol{BC}$) 
+then construct $K$ as $\ol{BX}\cap(CMY)$ and similarly for $L$.
+\item Next, we use symmetry and realize that 
+$K,L$ could just as easily be the other 2 points. 
+At the same time we must ask ourselves what is special about the 
+particular choice of $K$ and $L$. 
+In the diagram we can thus change rename stuff to $K_1,K_2,L_1,L_2$
+with $K_1,L_1$ corresponding to the intended choices in the problem.
+% asy diag tbd, i mostly freehanded so no typeset diag yet oop
+(answer to above: either there is some sort of linear map sending 
+$K_1 \to L_1$ or it doesn't matter at all.)
+% remark: i didn't realize concyclicity for a long time
+\item With a really good diagram (i.e. compass + ruler quality) or
+many of them, observe that 
+\claim{$AK_1K_2L_1L_2$ cyclic.}
+\begin{center}
+\begin{asy}
+//26imo2
+//setup
+size(8cm);
+defaultpen(fontsize(10pt));
+pen blu,grn,blu1,blu2,lightpurple; blu=RGB(102,153,255); grn=RGB(0,204,0);
+blu1=RGB(233,242,255); blu2=RGB(212,227,255); lightpurple=RGB(234,218,255);// blu1 lighter
+//defn
+pair A=(4,12);
+pair B=(0,0);
+pair C=(14,0);
+pair X=interp(A,C,0.2518);
+pair Y=extension(A,B,X,X+rotate(90)*(A-circumcenter(A,B,C)));
+pair M=(A+B)/2;
+pair N_=(A+C)/2;
+pair d_O=circumcenter(B,X,N_);
+path d=circle(d_O,abs(B-d_O));
+pair e_O=circumcenter(C,Y,M);
+path e=circle(e_O,abs(C-e_O));
+pair P=extension(B,X,C,Y);
+pair Q=reflect(circumcenter(B,Y,P),circumcenter(C,X,P))*P;
+pair ft1=projection(B,X)*e_O;
+real ht1=sqrt(abs(C-e_O)^2-abs(e_O-ft1)^2);
+pair K_1=ft1-ht1*unit(X-B);
+pair K_2=ft1+ht1*unit(X-B);
+pair ft2=projection(C,Y)*d_O;
+real ht2=sqrt(abs(B-d_O)^2-abs(d_O-ft2)^2);
+pair L_1=ft2-ht2*unit(Y-C);
+pair L_2=ft2+ht2*unit(Y-C);
+pair k_O=circumcenter(A,K_1,L_1);
+path k=circle(k_O,abs(A-k_O));
+pair Xp=(A+X)/2;
+pair Yp=(A+Y)/2;
+pair D=extension(A,A+C-B,(B+C)/2,(B+C)/2+rotate(90)*(C-B));
+pair l_P=(B+C)/2;
+pair l_Q=(B+C)/2+rotate(90)*(C-B);
+pair O=circumcenter(B,C,X);
+
+//draw
+filldraw(A--B--C--cycle,blu1,blu);
+draw(B--C,blu);
+draw(C--A,blu);
+draw(A--B,blu);
+draw(d,purple);
+draw(e,purple);
+draw(B--K_2,magenta);
+draw(C--L_2,magenta);
+draw(line(A,P),red);
+draw(k,red);
+draw(N_--Yp,magenta+dashed);
+draw(M--Xp,magenta+dashed);
+draw(line(l_P,l_Q),blu+dashed);
+//label
+void pt(string s,pair P,pair v, pen a){filldraw(circle(P,0.08),a,linewidth(.3)); label(s,P,v);}
+string labels[]={"$A$","$B$","$C$","$X$","$Y$","$M$","$N$","$P$","$Q$","$K_1$","$K_2$","$L_1$","$L_2$","$X'$","$Y'$","$D$","$O$"};
+pair points[]={A,B,C, X,Y,M,N_, P,Q,K_1,K_2,L_1,L_2,Xp,Yp,D,O}; //17
+real dirs[]={60,-135,-40, 90,100,150,10, 0,45,0,80,-70,130,80,120,45,140};
+pen colors[]= {blu,blu,blu,blu,blu,blu,blu,red,red,magenta,magenta,magenta,magenta,purple,purple,red,blu};
+for (int i=0; i<17; ++i) pt(labels[i],points[i],dir(dirs[i]),colors[i]);
+\end{asy}
+\end{center}
+\begin{proof}
+Let $X=\ol{K_1K_2}\cap\ol{L_1L_2}$. (exists by pop) Also let $Q$
+be the Miquel point of $BXCY$; 
+then $XA\cdot XQ = XK_1\cdot XK_2=XL_1\cdot XL_2$.\\
+To finish, it suffices to show that the perpendicular bisectors of 
+$K_1K_2,L_1L_2,AQ$ concurrent. (This is by far the least messy
+condition.)\\
+The first two are by far the most annoying;
+we know nothing about $K_n,L_n$. How do we construct perp
+bisector of $K_1K_2$ without having to solve any quadratics?\\
+In terms of known objects we can try the following:
+\begin{itemize}
+\item Find chord on $(CMY)$ parallel to $\ol{K_1K_2}$; this would share perp bisector 
+\item We need more points on that circle at all.
+\end{itemize}
+Luckily for us, one point fits both bills: $X'$, the midpoint of $\ol{AX}$, which forms
+chord $\ol{MX'}$ paralell to $\ol{K_1K_2}$. \\
+So now the claim has become `perp bisectors of $\ol{MX'}$, $\ol{NY'}$, $AQ$ concurrent'.
+After taking homothety at $A$ with scale factor $2$, this becomes 
+`perp bisectors of $\ol{BX},\ol{CY}$, and perp line to $\ol{APQ}$ thru $Q$ concurrent'
+but this is just the circumcenter of $BCXY$ and Miquel point properties. 
+\end{proof}
+\item Let $O$ be the center of $(BCXY)$.
+\item Now that we have a basic understanding of the diagram,
+what is the conclusion about? (Either the sol involves
+calculating the powers of $M,N$ wrt $(AKL)$, or the center
+of this circle $(AK_1K_2L_1L_2)$ lies on perpendicular bisector of
+$\ol{MN}$.
+\item The PoP approach is really hard because there are no
+helpful auxilary points\dots
+\item Construct $D$ with $ADNM$ cyclic isosceles trapezoid. Then it suffices to prove 
+$D$ on the red circle, which in turn is equivalent to $\angle ADO=90^\circ$. 
+But this is just trivial!
+\end{itemize}
+
+
+\section{More philosophy}
+Barring the rare weird problem (alluded to earlier, e.g. USAMO $2021/6$ or USA TST $2020/6$), the construction principle
+is almost always helpful to solving geo problems. If it can't be done,
+there is often not a lot of info to work with. 
+In this case, lack of a passable diagram does not completely
+prevent solving the problem because there are so few things to 
+try and at least one of those things must work.
+\end{document}
