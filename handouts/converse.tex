@@ -4,15 +4,22 @@
 \date\today
 \begin{document}
 \maketitle
-\section{Abstract}
+\section{Credits}
+I first heard of the idea of taking converses in a geometry problem 
 This was based on some random conversations I had with Haruka Kimura.\\[4pt]
+Jason Lee also contributed to this paper so thank you :33
+\section{Abstract}
 Now the proper, `official' name of this concept is called phantom points.
 But this is not how most geo mains I know think of it. Instead, 
 it is literally taking the converse. To justify that the phantom
 object is in fact equal to the original object, we 
 note a bunch of properties and then explain how those
-uniquely define something.
-\begin{block}[Motivating example (ISL 2025/G3)]
+uniquely define something.\\[4pt]
+A few years after exposition, I realized that most geometry problems are equivalent to their converses anyway. 
+Though some problems are isomorphic to their converses, most problems 
+do not have such extreme symmetry and it is a common trope to artificially
+increase a problem's difficulty (i.e. no real ideas were introduced).
+\begin{block}[Example (ISL 2025/G3)]
 Let $ABC$ be an acute triangle with $AB < AC$. 
 Let $\Gamma$ be the circumcircle of $ABC$. 
 The perpendicular from $B$ to $AC$ intersects $\Gamma$ again at $D\neq B$. 
@@ -26,17 +33,27 @@ Prove that $CX$ is perpendicular to $AB$.
 This problem derives a lot of difficulty from the contrived wording. In reality, line $QTX$ 
 could be more naturally defined via reflection of orthocenter in $\ol{BC}$. 
 After realizing this, the problem is not very hard.
-\begin{remark}[Credits] Tiger Zhang actually introduced this idea to me. See his solution of 
-ISL $2021$ G$8$ on the AoPS thread.
-\end{remark}
-But this sounds much more like proving the converse of a probelm (or a claim/lemma
-within the geo) and then explaining why they are equivalent. But having done so many geo problems,
-I realized that most geometry problems are equivalent to their converses anyway. 
-Though some problems are isomorphic to their converses, most problems 
-do not have such extreme symmetry and it is a common trope to artificially
-increase a problem's difficulty (i.e. no real ideas were introduced).
 \section{Lecture}
 Since this is a short lecture I am too lazy to add exercises.
+\begin{block}[Example (USAMO 2019/2)]
+Let $ABCD$ be a cyclic quadrilateral satisfying $AD^2 + BC^2 = AB^2$. 
+The diagonals of $ABCD$ intersect at $E$. 
+Let $P$ be a point on side $\overline{AB}$ satisfying $\angle APD = \angle BPC$.
+Show that line $PE$ bisects $\overline{CD}$.
+\end{block}
+This problem is \emph{trivialized} by taking converses:
+\begin{block}[Converse of USAMO 2019/2]
+In cyclic quad $ABCD$ with $AD^2+BC^2=AB^2$, 
+let the $E$-median in $\triangle ECD$ meet $\ol{AB}$ at $P$. 
+Prove that $\angle APD=\angle BPC$.
+\end{block}
+Since the $E$-median in $ECD$ is the $E$-symmedian in $\triangle EAB$, 
+we know $AP/PB=(AE/EB)^2=(AD/BC)^2$ and the rest of the problem is trivial.
+\begin{remark}
+My personal first experience with this problem was getting stumped by the weird
+condition of $P$. The converse definition is much easier to understand, so
+we should always choose that one instead.
+\end{remark}
 \begin{block}[Example (USAMO 2024/5)]
 Point $D$ is selected inside acute $\triangle ABC$ so that 
 $\angle DAC = \angle ACB$ and $\angle BDC = 90^\circ + \angle BAC$.
@@ -79,21 +96,21 @@ label("$\ell$",(8.5,3.1),purple);
 label("$\omega$", (3.3,1.6),purple);
 \end{asy}
 \end{center}
-Convert everything to direct angles.
+Convert everything to directed angles.
 \begin{itemize}
 \item First, look at how $D$ is defined. The first angle condition implies that $D$ on a specific line thru $A$
 while the second implies that $D$ lies on a specific circle through $B,C$.
 \item Those two curves intersect twice\dots so we can replace $D$ with $D_1,D_2$. 
-\item We can also just define the circle from the $E$'s, as the perpendicular bisector of $\overline{AC}$
+\item We can also just define the circle from the $E$'s, as the perpendicular bisector of $\ol{AC}$
 intersects the circle thru $M$ tangent to $\ol{AB}$ at $B$ twice. 
 \begin{block}[Converse of problem]
 In acute triangle $AB'C'$, points $B$, $C$ are the feet of the altitudes from $B'$, $C'$. 
-Let $\ell$ be the perpendicular bisector of $\overline{AC}$ scaled at $B$ by $2$,
-and circle $\omega$ be tangent to $\overline{AB}$ and through $B,C$, 
-and suppose they meet at $E_1'$, $E_2'$. Define $D_k=\overline{BE_k'}\cap(BC)$ for $k=1,2$. 
+Let $\ell$ be the perpendicular bisector of $\ol{AC}$ scaled at $B$ by $2$,
+and circle $\omega$ be tangent to $\ol{AB}$ and through $B,C$, 
+and suppose they meet at $E_1'$, $E_2'$. Define $D_k=\ol{BE_k'}\cap(BC)$ for $k=1,2$. 
 Then line $D_1D_2$ satisfies:
 \begin{enumerate}
-\item $\measuredangle(\overline{D_1D_2},\overline{AC})=\measuredangle ACB$;
+\item $\measuredangle(\ol{D_1D_2},\ol{AC})=\measuredangle ACB$;
 \item It passes through $A$.
 \end{enumerate}
 \end{block}
@@ -177,5 +194,8 @@ with $A\iff C$ and $C\iff B$.\\
 This problem, to use the `phantom' language, would involve a phantom circle. 
 \section{Conclusion}
 The idea of converses helps us generalize phantoms from not just redefining points.
+It is similar in spirit to inversion in that the technique gives an alternate version
+of the problem which
+may or may not be easier than the original but usually one is much easier than the other.
 \end{document}
 
