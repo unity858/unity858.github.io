@@ -5,14 +5,6 @@
 \displaydate{MOP 2023}
 \begin{document}
 \maketitle
-\begin{remark}[Note]
-    This handout originally consisted of just the problem set.
-    However, at G$2$ $2024$, I intended to talk about Desargue involution (but 
-    didn't do this); as a result, motivation has been added.\\[4pt]
-    In terms of problems, I retroactively have edited to include 
-    even more recent instances of it. Some are more instructive than others\dots -n
-\end{remark}
-\toc
 \section{Acknowledgement}
 Eric Shen for teaching me this black magic and its very interesting
 applications. Thanks so much Eric! -- Neal \\[4pt]
@@ -25,25 +17,30 @@ ACO$ meets segment $BC$ at $E \ne C$. Let $\overline{BC}$ and $\overline{FP}$
 intersect at $X$, with $C$ between $B$ and $X$. If $BD=13$, $EC=8$, and $CX=27$,
 find $DE$.
 \end{block}
+\begin{remark}[Note: history]
+    This handout originally consisted of just the problem set.
+    However, at G$2$ $2024$, I intended to talk about Desargue involution (but 
+    didn't do this); as a result, motivation has been added.\\[4pt]
+The problem set was previously the compilation, but I sorted out the highest quality problems.
+\end{remark}
+\toc
 
 \section{Motivation}
-As with projective in general, I want to justify its use.
-In particular, though, there are people 
-out there who consider the use of (D)DIT as `cheating'.\\
-I believe (D)DIT has a hideous equivalent in length chasing as well.
-But first and foremost, one uses it to access otherwise inaccessible intersections.
+First question a reader is gonna ask is, `why learn this at all?'
+A few years later, (D)DIT has gone from an obscure theory to a meme that has spread even outside
+the geo main community. Generally there are a few common uses:
+\begin{itemize}
+\item Establish a PoP-like relation
+\item connect a central point with $1$ or $2$ otherwise unrelated points.
+\end{itemize}
+This is the latter:
 \begin{block}[Example: IGO Intermediate 2018/5]
 Suppose that $ABCD$ is a parallelogram such that $\angle
 DAC = 90^\circ$. Let $H$ be the foot of perpendicular from $A$ to $DC$, also let $P$
 be a point along the line $AC$ such that the line $PD$ is tangent to the
 circumcircle of the triangle $ABD$. Prove that $\angle PBA = \angle DBH$. 
 \end{block}
-Here, the point $H$ would otherwise be inaccessible without something like involution.
-Actually, the difficulty of the proof of the theorem 
-is why successful application to a problem leads to
-a lot of progress if not obliterating the problem outright. 
-As nukes are rather few and far between in geometry, they are sometimes considered cheating,
-especially this one.
+Not immediately clear how we can access lines $BH$ or $BP$. With DDIT, we can.
 \section{Theory}
 \begin{thm}[Definition: involution]
     An involution in an FE context is a function
@@ -51,17 +48,20 @@ especially this one.
     In geometry, we expand this definition by requiring involutions to preserve
     cross ratio: 
     \[(WX;YZ)=(f(W),f(X);f(Y),f(Z)).\]
+    Involutions can either be on a conic, a line, or on the pencil of lines thru a point.
 \end{thm}
 Some important facts:
 \begin{itemize}
+\item Involutions are determined by two pairs.
 \item By algebra, all involutions on a line (domain and range being the set of points on the line) are 
 inversions: those of the form $x\to (ax+b)/(cx+d)$ for some constants $a,b,c,d$.
-\item Involutions are determined by two pairs.
-\item As a consequence of preserving cross ratio, we can project an involution 
-of lines onto another line, to obtain an involution of points, and vice versa.
 \item We don't know much about involutions on the set of lines throug a point, besides
 the fact that rotations of $90^\circ$ and reflections in a fixed line (e.g. taking isogonals)
 are involutions.
+\item Involutions on a conic $\alpha$: all of the form $P \to \ol{XP}\cap\alpha$ for some fixed $X$.
+This is a rare way to prove concurrency.
+\item Because involutions preserve cross ratio, the usual tools from harmonic chasing still apply here: 
+projecting stuff, converting lines invol to points invol, and so on.
 \end{itemize}
 \begin{thm}[Desargues's involution theorem aka DIT]
 Let points $A,B,C,D$ lie on conic $\gamma$, and consider any line $\ell$.
@@ -69,8 +69,8 @@ Then there exists an involution
 \[(\ell\cap\gamma;\ell\cap\ol{AB},\ell\cap\ol{CD};
 \ell\cap\ol{AC},\ell\cap\ol{BD}; \ell\cap\ol{AD},\ell\cap\ol{BC}).\]
 \end{thm}
-Application of DIT is usually not very hard to see- I see intersections of a random
-line with a quadrilateral, I figure out the DIT application.
+Application of DIT is usually not very hard to see- 
+the line in question is very prominent.
 \begin{block}[Textbook example: CGMO 2017/7]
 Let $ABCD$ be a cyclic quadrilateral with circumcircle $\omega_1$. Lines $AC$
 and $BD$ intersect at point $E$, and lines $AD$,$BC$ intersect at point
@@ -78,24 +78,45 @@ $F$. Circle $\omega_2$ is tangent to segments $EB,EC$ at points $M,N$
 respectively, and intersects with circle $\omega_1$ at points $Q,R$. Lines $BC,AD$
 intersect line $MN$ at $S,T$ respectively. Show that $Q,R,S,T$ are concyclic.
 \end{block}
+Its projective dual sees much higher usage (and wider variety of use cases):
 \begin{thm}[Dual of DIT aka DDIT]
 Suppose $ABCD$ has inconic $\omega$ and $E=\ol{AB}\cap\ol{CD}$ and $F=\ol{AD}\cap\ol{BC}$.
 Let the tangents from any point $P$ to the conic be $\ell_1$ and $\ell_2$.\\
 Then there exists the following involution:
 \[(\ell_1,\ell_2;\ol{PA},\ol{PC};\ol{PB},\ol{PD};\ol{PE},\ol{PF}).\]
 \end{thm}
-The use of this theorem is much more varied than its dual. 
-
 The theorem is less scary than it looks, because the desired involution
-is usually something we can recognize.
+is usually something we can recognize- use two known pairs to characterize, then this gives info on a third pair.
 \begin{block}[Example (Krishna Pothapragada)]
 Let $a$, $b$, $c$, $d$ be complex numbers with magnitude $1$.
 Let $z$ be a complex number such that 
 \[\frac{z-2ab/(a+b)}{z-2cd/(c+d)}\text{ and } \frac{z-2ad/(a+d)}{z-2bc/(b+c)}\]
 are purely imaginary. Prove that $\abs z=\sqrt 2$.
 \end{block}
-\begin{remark} To this day I do not know the proof of these theorems.\end{remark}
+\begin{remark} To this day I do not know the proof of (D)DIT. This is similar to how I don't know the proof 
+of Zsigmondy.\end{remark}
 \section{Problems}
+\exercise[USAMO 2012/5] Let $P$ be a point in the plane of $\triangle ABC$, and
+$\gamma$ a line passing through $P$. Let $A', B', C'$ be the points where the
+reflections of lines $PA, PB, PC$ with respect to $\gamma$ intersect lines $BC,
+AC, AB$ respectively. Prove that $A', B', C'$ are collinear.
+\exercise[USA TST 2027/1] Let $ABC$ be an acute scalene triangle with circumcircle $\omega$. 
+Let $X_B$, $X_C$, $Y_B$, and $Y_C$ be distinct points with $X_B$ and $Y_B$ 
+on line $AB$ and $X_C$ and $Y_C$ on line $AC$ such that lines $X_BX_C$ 
+and $Y_BY_C$ are both parallel to $BC$. 
+Suppose that the circles with diameters $X_BX_C$ and $Y_BY_C$ are tangent to $\omega$ at $P$ and $Q$, respectively. 
+Prove that line $PQ$ is parallel to line $BC$.
+\exercise[Serbia 2017/6] Let $k$ be the circumcircle of $\triangle ABC$ and let
+$k_a$ be A-excircle .Let the two common tangents of $k,k_a$ cut $BC$ in
+$P,Q$.Prove that $\angle PAB=\angle CAQ$.
+\exercise[Shortlist 2012/G8] Let $ABC$ be a triangle with circumcircle $\omega$
+and $\ell$ a line without common points with $\omega$. Denote by $P$ the foot of
+the perpendicular from the center of $\omega$ to $\ell$. The side-lines
+$BC,CA,AB$ intersect $\ell$ at the points $X,Y,Z$ different from $P$. Prove that
+the circumcircles of the triangles $AXP$, $BYP$ and $CZP$ have a common point
+different from $P$ or are mutually tangent at $P$.
+
+\section{Exhaustive compilation}
 Approximately increasing difficulty....
 \exercise[MPO 2024/1] Let $ABC$ be an acute scalene triangle 
 and let $D$ be a point in its 
@@ -122,9 +143,6 @@ altitudes from $A$, $B$, $C$ to $\overline{BC}$, $\ol{CA}$, $\ol{AB}$ be $D$,
 $E$, $F$, respectively. Points $X\neq F$ and $Y\neq E$ lie on lines $CF$ and
 $BE$ respectively such that $\angle XAD = \angle DAB$ and $\angle YAD = \angle
 DAC$. Prove that $X$, $D$, $Y$ are collinear.
-\exercise[Serbia 2017/6] Let $k$ be the circumcircle of $\triangle ABC$ and let
-$k_a$ be A-excircle .Let the two common tangents of $k,k_a$ cut $BC$ in
-$P,Q$.Prove that $\angle PAB=\angle CAQ$.
 \exercise[Taiwan TST 2014/3/3]Let $ABC$ be a triangle with circumcircle $\Gamma$
 and let $M$ be an arbitrary point on $\Gamma$. Suppose the tangents from $M$ to
 the incircle of $\triangle ABC$ intersect $\ol{BC}$ at two distinct points $X_1$
@@ -159,12 +177,6 @@ foot from line onto $AO$. Prove that $P,Q,K$ are collinear. (The Kosnita point
 is the point at which the line through $A$ and the circumcenter of $\triangle
 BOC$ and the other two analogous lines concur; it is the isogonal conjugate of
 the nine-point center. )
-\exercise[Shortlist 2012/G8] Let $ABC$ be a triangle with circumcircle $\omega$
-and $\ell$ a line without common points with $\omega$. Denote by $P$ the foot of
-the perpendicular from the center of $\omega$ to $\ell$. The side-lines
-$BC,CA,AB$ intersect $\ell$ at the points $X,Y,Z$ different from $P$. Prove that
-the circumcircles of the triangles $AXP$, $BYP$ and $CZP$ have a common point
-different from $P$ or are mutually tangent at $P$.
 \exercise[Shortlist 2021/G8] Let $ABC$ be a triangle with circumcircle $\omega$
 and let $\Omega_A$ be the $A$-excircle. Let $X$ and $Y$ be the intersection
 points of $\omega$ and $\Omega_A$. Let $P$ and $Q$ be the projections of $A$
@@ -172,10 +184,6 @@ onto the tangent lines to $\Omega_A$ at $X$ and $Y$ respectively. The tangent
 line at $P$ to the circumcircle of the triangle $APX$ intersects the tangent
 line at $Q$ to the circumcircle of the triangle $AQY$ at a point $R$. Prove that
 $\overline{AR} \perp \overline{BC}$.
-\exercise[USAMO 2012/5] Let $P$ be a point in the plane of $\triangle ABC$, and
-$\gamma$ a line passing through $P$. Let $A', B', C'$ be the points where the
-reflections of lines $PA, PB, PC$ with respect to $\gamma$ intersect lines $BC,
-AC, AB$ respectively. Prove that $A', B', C'$ are collinear.
 \exercise[Shortlist 2022/G8] Let $AA'BCC'B'$ be a convex cyclic hexagon such
 that $AC$ is tangent to the incircle of the triangle $A'B'C'$, and $A'C'$ is
 tangent to the incircle of the triangle $ABC$. Let the lines $AB$ and $A'B'$
@@ -204,7 +212,7 @@ Prove that $KL$ is tangent to the incircle.
 \begin{remark}
     I am not sure if the last one can actually be DDIT'd.
 \end{remark}$ $
-\exercise[ELMO Shortlist 2023?] to be added later when i remember, skibidi xooks rbo 
+%\exercise[ELMO Shortlist 2023?] to be added later when i remember, skibidi xooks rbo 
 \exercise[ELMO SL 2024/G8] Let $ABC$ be a triangle, 
 and let $D$ be a point on the internal angle bisector of $BAC$. 
 Let $x$ be the ellipse with foci $B$ and $C$ passing through $D$, 
