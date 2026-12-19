@@ -36,7 +36,7 @@ the geo main community. Generally there are a few common uses:
 This is the latter:
 \begin{block}[Example: IGO Intermediate 2018/5]
 Suppose that $ABCD$ is a parallelogram such that $\angle
-DAC = 90^\circ$. Let $H$ be the foot of perpendicular from $A$ to $DC$, also let $P$
+DAC = 90^\circ$. Let $H$ be the foot of perpendicular from $A$ to $\ol{DC}$, also let $P$
 be a point along the line $AC$ such that the line $PD$ is tangent to the
 circumcircle of the triangle $ABD$. Prove that $\angle PBA = \angle DBH$. 
 \end{block}
@@ -87,7 +87,7 @@ Then there exists the following involution:
 \end{thm}
 The theorem is less scary than it looks, because the desired involution
 is usually something we can recognize- use two known pairs to characterize, then this gives info on a third pair.
-\begin{block}[Example (Krishna Pothapragada)]
+\begin{block}[Example (Krishna)]
 Let $a$, $b$, $c$, $d$ be complex numbers with magnitude $1$.
 Let $z$ be a complex number such that 
 \[\frac{z-2ab/(a+b)}{z-2cd/(c+d)}\text{ and } \frac{z-2ad/(a+d)}{z-2bc/(b+c)}\]
@@ -115,6 +115,13 @@ the perpendicular from the center of $\omega$ to $\ell$. The side-lines
 $BC,CA,AB$ intersect $\ell$ at the points $X,Y,Z$ different from $P$. Prove that
 the circumcircles of the triangles $AXP$, $BYP$ and $CZP$ have a common point
 different from $P$ or are mutually tangent at $P$.
+\exercise[Shortlist 2021/G8] Let $ABC$ be a triangle with circumcircle $\omega$
+and let $\Omega_A$ be the $A$-excircle. Let $X$ and $Y$ be the intersection
+points of $\omega$ and $\Omega_A$. Let $P$ and $Q$ be the projections of $A$
+onto the tangent lines to $\Omega_A$ at $X$ and $Y$ respectively. The tangent
+line at $P$ to the circumcircle of the triangle $APX$ intersects the tangent
+line at $Q$ to the circumcircle of the triangle $AQY$ at a point $R$. Prove that
+$\overline{AR} \perp \overline{BC}$.
 
 \section{Exhaustive compilation}
 Approximately increasing difficulty....
@@ -136,8 +143,9 @@ collinear.
 interior. Let $\omega_1$ be a circle passing through $B$ and $D$ and $\omega_2$
 be a circle passing through $C$ and $D$ so that the other point of intersection
 of the two circles lies on $AD$. Let $\omega_1$ and $\omega_2$ intersect side
-$BC$ at $E$ and $F$, respectively. Denote by $X$ the intersection of $DF$, $AB$
-and $Y$ the intersection of $DE, AC$. Show that $XY \parallel BC$.
+$BC$ at $E$ and $F$, respectively. Let $X=\ol{DF}\cap\ol{AB}$ and
+$Y=\ol{DE}\cap\ol{AC}$. 
+Show that $\ol{XY}\parallel\ol{BC}$.
 \exercise[CJMO 2021/1] Let $ABC$ be an acute triangle, and let the feet of the
 altitudes from $A$, $B$, $C$ to $\overline{BC}$, $\ol{CA}$, $\ol{AB}$ be $D$,
 $E$, $F$, respectively. Points $X\neq F$ and $Y\neq E$ lie on lines $CF$ and
@@ -146,7 +154,7 @@ DAC$. Prove that $X$, $D$, $Y$ are collinear.
 \exercise[Taiwan TST 2014/3/3]Let $ABC$ be a triangle with circumcircle $\Gamma$
 and let $M$ be an arbitrary point on $\Gamma$. Suppose the tangents from $M$ to
 the incircle of $\triangle ABC$ intersect $\ol{BC}$ at two distinct points $X_1$
-and $X_2$. Prove that the circumcircle of triangle $MX_1X_2$ passes through the
+and $X_2$. Prove that the circumcircle $(MX_1X_2)$ passes through the
 tangency point of the $A$-mixtilinear incircle with $\Gamma$.
 \exercise[USA TST 2018/5 (by Evan)] Let $ABCD$ be a convex cyclic quadrilateral
 which is not a kite, but whose diagonals are perpendicular and meet at $H$.
@@ -160,7 +168,7 @@ $ABCD$, such that
 \end{itemize}
 \exercise[IMO 2019/2] In triangle $ABC$, point $A_1$ lies on side $BC$ and point
 $B_1$ lies on side $AC$. Let $P$ and $Q$ be points on segments $AA_1$ and
-$BB_1$, respectively, such that $PQ$ is parallel to $AB$. Let $P_1$ be a point
+$BB_1$, respectively, such that $\ol{PQ}\parallel\ol{AB}$. Let $P_1$ be a point
 on line $PB_1$, such that $B_1$ lies strictly between $P$ and $P_1$, and $\angle
 PP_1C=\angle BAC$. Similarly, let $Q_1$ be the point on line $QA_1$, such that
 $A_1$ lies strictly between $Q$ and $Q_1$, and $\angle CQ_1Q=\angle CBA$.
@@ -177,13 +185,6 @@ foot from line onto $AO$. Prove that $P,Q,K$ are collinear. (The Kosnita point
 is the point at which the line through $A$ and the circumcenter of $\triangle
 BOC$ and the other two analogous lines concur; it is the isogonal conjugate of
 the nine-point center. )
-\exercise[Shortlist 2021/G8] Let $ABC$ be a triangle with circumcircle $\omega$
-and let $\Omega_A$ be the $A$-excircle. Let $X$ and $Y$ be the intersection
-points of $\omega$ and $\Omega_A$. Let $P$ and $Q$ be the projections of $A$
-onto the tangent lines to $\Omega_A$ at $X$ and $Y$ respectively. The tangent
-line at $P$ to the circumcircle of the triangle $APX$ intersects the tangent
-line at $Q$ to the circumcircle of the triangle $AQY$ at a point $R$. Prove that
-$\overline{AR} \perp \overline{BC}$.
 \exercise[Shortlist 2022/G8] Let $AA'BCC'B'$ be a convex cyclic hexagon such
 that $AC$ is tangent to the incircle of the triangle $A'B'C'$, and $A'C'$ is
 tangent to the incircle of the triangle $ABC$. Let the lines $AB$ and $A'B'$
@@ -193,8 +194,8 @@ Prove that if $XBYB'$ is a convex quadrilateral, then it has an incircle.
 A$ intersect $\ol{BC}$ at $D$. Point $P$ lies on line $AD$ such that $P, A, D$
 are collinear in that order. Suppose $\ol{PQ}$ is tangent to $(ABD)$ at $Q$,
 $\ol{PR}$ is tangent to $(ACD)$ at $R$, and $Q$ and $R$ lie on opposite sides of
-line $AD$. Let $K = BR \cap CQ$. Prove that if the line through $K$ parallel to
-$BC$ intersects lines $QD, AD, RD$ at $E, L, F$ , respectively, then $EL = KF$ .
+line $AD$. Let $K = \ol{BR}\cap \ol{CQ}$. Prove that if the line through $K$ parallel to
+$\ol{BC}$ intersects lines $QD, AD, RD$ at $E, L, F$ , respectively, then $EL = KF$ .
 \exercise[TSTST 2024/8] Let $ABC$ be a scalene triangle, and let $D$ be a point
 on side $BC$ satisfying $\angle BAD=\angle DAC$. Suppose that $X$ and $Y$ are
 points inside $ABC$ such that triangles $ABX$ and $ACY$ are similar and
@@ -203,15 +204,17 @@ and lines $BY$ and $CX$ meet at $T$. Prove that lines $DS$ and $AT$ are
 parallel.
 \exercise[\href{https://aops.com/community/p30812430}{aops.com/community/p30812430}] 
 Let $I$ be the incenter of $\triangle ABC$. The tangent
-line of the incircle which is parallel to $BC$ intersects $AC,AB$ at points
-$E,F$, respectively. Points $P,Q$ are on $CF$ such that $IP\perp IQ$. Line $BP$
-and $EQ$ meet at $K$. Point $L$ is on $CF$ such that $IL\perp IK$.
-Prove that $KL$ is tangent to the incircle.
-\exercise[TSTST 2023/6] Let $ABC$ be a scalene triangle and let $P$ and $Q$ be two distinct points in its interior. Suppose that the angle bisectors of $\angle PAQ$,$\angle PBQ,$ and $\angle PCQ$ are the altitudes of triangle $ABC$. Prove that the midpoint of $\overline{PQ}$ lies on the Euler line of $ABC$. 
+line of the incircle which is parallel to $\ol{BC}$ intersects $\ol{AC},\ol{AB}$ at points
+$E,F$, respectively. Points $P,Q$ are on $\ol{CF}$ such that $\ol{IP}\perp\ol{IQ}$. Lines $BP$
+and $EQ$ meet at $K$. Point $L$ is on $\ol{CF}$ such that $\ol{IL}\perp\ol{IK}$.
+Prove that $\ol{KL}$ is tangent to the incircle.
+\subsection{Problems I never did with (D)DIT}
+\exercise[TSTST 2023/6] Let $ABC$ be a scalene triangle 
+and let $P$ and $Q$ be two distinct points in its interior. 
+Suppose that the angle bisectors of $\angle PAQ$, $\angle PBQ$,
+and $\angle PCQ$ are the altitudes of triangle $ABC$. 
+Prove that the midpoint of $\overline{PQ}$ lies on the Euler line of $ABC$. 
 (the author was splashed again :skull:)
-\begin{remark}
-    I am not sure if the last one can actually be DDIT'd.
-\end{remark}$ $
 %\exercise[ELMO Shortlist 2023?] to be added later when i remember, skibidi xooks rbo 
 \exercise[ELMO SL 2024/G8] Let $ABC$ be a triangle, 
 and let $D$ be a point on the internal angle bisector of $BAC$. 
